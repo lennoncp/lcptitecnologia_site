@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Favicon & Ícones -->
+  <link rel="icon" href="/fav2.webp" sizes="any" />
+  <link rel="icon" href="/fav2.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/fav2.svg" />
+
+  <!-- SEO Principal -->
+  <title>LCPTI Tecnologia | Soluções Web, Software Sob Medida & IA Corporativa</title>
+  <meta name="description" content="LCPTI Tecnologia (lcptitecnologia.com) — Desenvolvimento de soluções web modernas, sistemas sob medida, atendimento automatizado via WhatsApp e integração de Inteligência Artificial para empresas." />
+  <meta name="keywords" content="LCPTI Tecnologia, desenvolvimento web, software sob medida, atendimento automatizado, chatbot WhatsApp, inteligência artificial para empresas, sistemas corporativos, TI Brasília" />
+  <meta name="author" content="LCPTI Tecnologia" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://lcptitecnologia.com/" />
+  <meta name="theme-color" content="#050811" />
+
+  <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="LCP TI Tecnologia" />
+  <meta property="og:title" content="LCP TI Tecnologia | Soluções Web, Software & Inteligência Artificial" />
+  <meta property="og:description" content="Transformamos sua operação com desenvolvimento web, software sob medida, atendimento automatizado e IA integrada." />
+  <meta property="og:url" content="https://lcptitecnologia.com/" />
+  <meta property="og:image" content="https://lcptitecnologia.com/og-cover.png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LCP TI Tecnologia | Soluções Web, Software & IA" />
+  <meta name="twitter:description" content="Engenharia de software, sistemas web e automação inteligente com IA para empresas." />
+  <meta name="twitter:image" content="https://lcptitecnologia.com/og-cover.png" />
+
+  <!-- Dados Estruturados Schema.org (JSON-LD para Google Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "LCP TI Tecnologia",
+    "url": "https://lcptitecnologia.com",
+    "telephone": "+55-61-99290-8386",
+    "email": "lennon.palmerio@gmail.com",
+    "description": "Empresa de tecnologia especializada em desenvolvimento de soluções web, software sob medida, atendimento automatizado e integração de Inteligência Artificial.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brasília",
+      "addressRegion": "DF",
+      "addressCountry": "BR"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/lennoncpalmerio",
+      "https://lennoncp.github.io/portifolio_github_singlepage/"
+    ],
+    "knowsAbout": [
+      "Desenvolvimento Web",
+      "Engenharia de Software",
+      "Atendimento Automatizado",
+      "Inteligência Artificial Corporativa"
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#050811',
+              surface: '#0B1120',
+              card: '#111827',
+              cyan: '#06B6D4',
+              indigo: '#6366F1',
+              emerald: '#10B981'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #050811;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-hover {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-hover:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 20px 40px -15px rgba(6, 182, 212, 0.18);
+      transform: translateY(-4px);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #22D3EE 0%, #818CF8 50%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .grid-bg {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    #qrcode img, #qrcode canvas {
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Barra de Progresso de Leitura -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-cyan-400 via-indigo-500 to-emerald-400 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group" aria-label="LCP TI Tecnologia - Início">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-tight text-white">LCP TI</span>
+          <span class="block text-[11px] uppercase tracking-[0.2em] text-cyan-400 font-medium -mt-1">Tecnologia</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#solucoes" class="hover:text-cyan-400 transition-colors">Soluções</a>
+        <a href="#ia-demo" class="hover:text-cyan-400 transition-colors">IA & Automação</a>
+        <a href="#repositorios" class="hover:text-cyan-400 transition-colors">Repositórios Git</a>
+        <a href="#contato" class="hover:text-cyan-400 transition-colors">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5561992908386?text=Ol%C3%A1!%20Vim%20pelo%20site%20lcptitecnologia.com%20e%20gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          WhatsApp
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg glass text-slate-200" aria-label="Abrir Menu de Navegação" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-6 py-5 space-y-4">
+      <a href="#solucoes" class="block text-slate-200 hover:text-cyan-400 font-medium">Soluções</a>
+      <a href="#ia-demo" class="block text-slate-200 hover:text-cyan-400 font-medium">IA & Automação</a>
+      <a href="#repositorios" class="block text-slate-200 hover:text-cyan-400 font-medium">Repositórios Git</a>
+      <a href="#contato" class="block text-slate-200 hover:text-cyan-400 font-medium">Contato</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden grid-bg">
+      <canvas id="neural-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+      <div class="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/20 rounded-full blur-[128px] pointer-events-none"></div>
+      <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-[128px] pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-medium text-cyan-300 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>lcptitecnologia.com • Engenharia de Software & IA Corporativa</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
+            Transformamos sua operação com <span class="gradient-text">Software, Web & IA Integrada</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
+            Desenvolvemos ecossistemas digitais de alta performance, sistemas sob medida e fluxos de atendimento automatizado com Inteligência Artificial para escalar a eficiência da sua empresa.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#contato" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold shadow-xl shadow-cyan-500/25 transition-all">
+              Iniciar Projeto
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+            <a href="#ia-demo" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl glass hover:bg-white/10 text-white font-semibold transition-all">
+              <i data-lucide="bot" class="w-5 h-5 text-cyan-400"></i>
+              Testar IA de Atendimento
+            </a>
+          </div>
+
+          <!-- Métricas -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/10 max-w-2xl">
+            <div>
+              <div class="font-display text-3xl font-bold text-white"><span class="counter" data-target="24">0</span>/7</div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Atendimento Automatizado</p>
+            </div>
+            <div>
+              <div class="font-display text-3xl font-bold text-cyan-400">+<span class="counter" data-target="85">0</span>%</div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Ganho em Produtividade</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <div class="font-display text-3xl font-bold text-emerald-400"><span class="counter" data-target="100">0</span>%</div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Arquitetura Escalável</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soluções -->
+    <section id="solucoes" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Especialidades</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">Tecnologia projetada para gerar resultado real</h2>
+          <p class="text-slate-400">Do código front-end à automação inteligente de processos internos e atendimento ao cliente.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="glass glass-hover rounded-2xl p-8 reveal">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
+              <i data-lucide="globe" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-3">Desenvolvimento de Soluções Web</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">
+              Aplicações Single Page (SPA), portais corporativos, dashboards analíticos e plataformas web ultrarrápidas com arquitetura moderna, SEO técnico e responsividade total.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-cyan-300">
+              <span class="px-3 py-1 rounded-full bg-cyan-500/10">SPA & PWA</span>
+              <span class="px-3 py-1 rounded-full bg-cyan-500/10">APIs REST / GraphQL</span>
+              <span class="px-3 py-1 rounded-full bg-cyan-500/10">Edge Computing</span>
+            </div>
+          </article>
+
+          <article class="glass glass-hover rounded-2xl p-8 reveal">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6">
+              <i data-lucide="code-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-3">Soluções de Software Sob Medida</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">
+              Sistemas internos, ERPs modulares, automação de fluxos administrativos e integrações entre bancos de dados e ferramentas legadas para eliminar gargalos operacionais.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-indigo-300">
+              <span class="px-3 py-1 rounded-full bg-indigo-500/10">Sistemas Corporativos</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-500/10">Integração de Sistemas</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-500/10">Cloud & Segurança</span>
+            </div>
+          </article>
+
+          <article class="glass glass-hover rounded-2xl p-8 reveal">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+              <i data-lucide="bot-message-square" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-3">Atendimento Automatizado</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">
+              Fluxos inteligentes para WhatsApp Business e canais digitais que qualificam leads, agendam serviços, tiram dúvidas e integram diretamente ao seu CRM em tempo real.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-emerald-300">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/10">WhatsApp API</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/10">Triagem Inteligente</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/10">CRM Integrado</span>
+            </div>
+          </article>
+
+          <article class="glass glass-hover rounded-2xl p-8 reveal">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-3">Uso Integrado de IA para Empresas</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">
+              Implementação de assistentes treinados com a base de conhecimento da sua empresa, análise automatizada de documentos, geração de relatórios e copilotos operacionais.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-purple-300">
+              <span class="px-3 py-1 rounded-full bg-purple-500/10">Agentes de IA (RAG)</span>
+              <span class="px-3 py-1 rounded-full bg-purple-500/10">Automação Cognitiva</span>
+              <span class="px-3 py-1 rounded-full bg-purple-500/10">Análise Preditiva</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulador de IA -->
+    <section id="ia-demo" class="py-24 relative bg-slate-950/60 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 reveal">
+            <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Demonstração Interativa</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">Veja como a IA atua na sua empresa</h2>
+            <p class="text-slate-400 leading-relaxed mb-6">
+              Teste nosso assistente virtual ao lado e veja como o atendimento automatizado integrado aos seus sistemas responde clientes e executa tarefas instantaneamente.
+            </p>
+            <div class="space-y-3">
+              <button type="button" onclick="sendQuickPrompt('Quero automatizar meu atendimento no WhatsApp')" class="w-full text-left px-4 py-3 rounded-xl glass hover:border-cyan-400/50 text-sm text-slate-200 flex items-center justify-between transition">
+                <span>"Quero automatizar meu atendimento no WhatsApp"</span>
+                <i data-lucide="send" class="w-4 h-4 text-cyan-400"></i>
+              </button>
+              <button type="button" onclick="sendQuickPrompt('Preciso de um sistema web sob medida')" class="w-full text-left px-4 py-3 rounded-xl glass hover:border-cyan-400/50 text-sm text-slate-200 flex items-center justify-between transition">
+                <span>"Preciso de um sistema web sob medida"</span>
+                <i data-lucide="send" class="w-4 h-4 text-cyan-400"></i>
+              </button>
+              <button type="button" onclick="sendQuickPrompt('Como integrar IA nos processos internos?')" class="w-full text-left px-4 py-3 rounded-xl glass hover:border-cyan-400/50 text-sm text-slate-200 flex items-center justify-between transition">
+                <span>"Como integrar IA nos processos internos?"</span>
+                <i data-lucide="send" class="w-4 h-4 text-cyan-400"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <div class="glass rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+              <div class="px-6 py-4 bg-slate-900/90 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center">
+                    <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-sm text-white">Assistente Virtual LCP TI</h3>
+                    <span class="text-xs text-emerald-400 flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online • IA Integrada
+                    </span>
+                  </div>
+                </div>
+                <span class="text-xs text-slate-400 font-mono">v2.6 Edge</span>
+              </div>
+
+              <div id="chat-messages" class="p-6 h-80 overflow-y-auto space-y-4 text-sm" aria-live="polite">
+                <div class="flex items-start gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  </div>
+                  <div class="bg-slate-800/80 border border-white/5 rounded-2xl rounded-tl-none px-4 py-3 text-slate-200 max-w-md">
+                    Olá! Sou o agente de IA da <strong>LCP TI Tecnologia</strong>. Como posso ajudar a modernizar sua empresa hoje?
+                  </div>
+                </div>
+              </div>
+
+              <form id="chat-form" class="p-4 bg-slate-900/80 border-t border-white/10 flex gap-3">
+                <label for="chat-input" class="sr-only">Mensagem para o assistente virtual</label>
+                <input id="chat-input" type="text" placeholder="Digite sua dúvida sobre software, web ou IA..."
+                       class="flex-1 bg-slate-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition flex items-center gap-2">
+                  Enviar
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repositórios Git -->
+    <section id="repositorios" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass rounded-3xl p-8 sm:p-12 border border-cyan-500/20 relative overflow-hidden reveal">
+          <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-cyan-300 mb-4">
+                <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                Código Aberto & Portfólio Técnico
+              </div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Repositórios Git & Projetos Publicados</h2>
+              <p class="text-slate-300 leading-relaxed">
+                Explore nossas arquiteturas de referência, ferramentas utilitárias, componentes web e demonstrações hospedadas diretamente em nossa página oficial no GitHub Pages.
+              </p>
+            </div>
+
+            <div class="shrink-0">
+              <a href="https://lennoncp.github.io/portifolio_github_singlepage/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-white text-slate-950 hover:bg-cyan-400 font-bold text-sm shadow-xl transition-all group">
+                <i data-lucide="github" class="w-5 h-5"></i>
+                Acessar Repositórios (Git Pages)
+                <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato & QR Code -->
+    <section id="contato" class="py-24 relative border-t border-white/10 bg-slate-950/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Fale Conosco</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-2 mb-4">Vamos construir sua próxima solução</h2>
+          <p class="text-slate-400">Escolha o canal mais rápido para falar diretamente com nossa equipe técnica.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Card Canais Diretos + QR Code -->
+          <div class="lg:col-span-5 glass rounded-3xl p-8 flex flex-col justify-between reveal">
+            <div>
+              <h3 class="font-display text-2xl font-bold mb-6">Canais Oficiais</h3>
+
+              <div class="space-y-4 mb-8">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/5561992908386?text=Ol%C3%A1!%20Gostaria%20de%20um%20atendimento%20da%20LCP%20TI%20Tecnologia." target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 hover:border-emerald-400 transition group">
+                  <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1">
+                    <span class="block text-xs text-emerald-300 font-medium">WhatsApp Comercial</span>
+                    <span class="font-semibold text-white group-hover:text-emerald-300 transition">(61) 99290-8386</span>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-5 h-5 text-emerald-400"></i>
+                </a>
+
+                <!-- E-mail -->
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="w-11 h-11 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <span class="block text-xs text-slate-400">E-mail Corporativo</span>
+                    <a href="mailto:lennon.palmerio@gmail.com" class="font-semibold text-white hover:text-cyan-400 transition truncate block">
+                      lennon.palmerio@gmail.com
+                    </a>
+                  </div>
+                  <button type="button" onclick="copyEmail()" title="Copiar e-mail" aria-label="Copiar endereço de e-mail" class="p-2 rounded-lg hover:bg-white/10 text-slate-300 hover:text-cyan-400 transition">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/lennoncpalmerio" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-indigo-400/50 transition group">
+                  <div class="w-11 h-11 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <span class="block text-xs text-slate-400">LinkedIn Executivo</span>
+                    <span class="font-semibold text-white group-hover:text-indigo-300 transition truncate block">
+                      /in/lennoncpalmerio
+                    </span>
+                  </div>
+                  <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-indigo-300"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Bloco QR Code -->
+            <div class="p-6 rounded-2xl bg-slate-900/90 border border-white/10 text-center">
+              <p class="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-3">Atendimento Instantâneo via QR Code</p>
+              <div class="bg-white p-3 rounded-2xl inline-block shadow-lg" role="img" aria-label="QR Code para iniciar conversa no WhatsApp (61) 99290-8386">
+                <div id="qrcode"></div>
+              </div>
+              <p class="text-xs text-slate-400 mt-3">Aponte a câmera do celular para iniciar conversa no WhatsApp <strong>(61) 99290-8386</strong></p>
+            </div>
+          </div>
+
+          <!-- Formulário Integrado com Cloudflare Worker (/api/contato) -->
+          <div class="lg:col-span-7 glass rounded-3xl p-8 sm:p-10 reveal">
+            <h3 class="font-display text-2xl font-bold mb-2">Solicitar Diagnóstico ou Orçamento</h3>
+            <p class="text-sm text-slate-400 mb-8">Preencha os dados abaixo e nossa equipe retornará rapidamente.</p>
+
+            <form id="contact-form" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="nome" class="block text-xs font-medium text-slate-300 mb-2">Seu Nome *</label>
+                  <input id="nome" type="text" name="nome" required placeholder="Ex: Carlos Silva"
+                         class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
+                </div>
+                <div>
+                  <label for="empresa" class="block text-xs font-medium text-slate-300 mb-2">Empresa</label>
+                  <input id="empresa" type="text" name="empresa" placeholder="Nome da sua empresa"
+                         class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="telefone" class="block text-xs font-medium text-slate-300 mb-2">WhatsApp / Telefone *</label>
+                  <input id="telefone" type="tel" name="telefone" required placeholder="(61) 99999-9999"
+                         class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
+                </div>
+                <div>
+                  <label for="solucao" class="block text-xs font-medium text-slate-300 mb-2">Solução Desejada</label>
+                  <select id="solucao" name="solucao" class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500">
+                    <option value="Desenvolvimento Web">Desenvolvimento de Soluções Web</option>
+                    <option value="Software Sob Medida">Soluções de Software Sob Medida</option>
+                    <option value="Atendimento Automatizado">Atendimento Automatizado (WhatsApp/Bots)</option>
+                    <option value="IA Integrada">Uso Integrado de IA na Empresa</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="mensagem" class="block text-xs font-medium text-slate-300 mb-2">Descreva sua necessidade *</label>
+                <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Conte brevemente sobre o projeto ou processo que deseja automatizar..."
+                          class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <button type="submit" id="submit-btn"
+                        class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition flex items-center gap-2">
+                  <span>Enviar Solicitação</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+
+                <button type="button" onclick="sendFormToWhatsApp()"
+                        class="px-6 py-3.5 rounded-xl glass hover:border-emerald-400/50 text-emerald-300 font-semibold text-sm transition flex items-center gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  Enviar Direto no WhatsApp
+                </button>
+              </div>
+
+              <p id="form-feedback" class="text-sm font-medium hidden" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-white/10 text-sm text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white">LCP TI Tecnologia</span>
+        <span>•</span>
+        <a href="https://lcptitecnologia.com/" class="hover:text-cyan-400 transition">lcptitecnologia.com</a>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://lennoncp.github.io/portifolio_github_singlepage/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">Git Pages</a>
+        <a href="https://www.linkedin.com/in/lennoncpalmerio" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">LinkedIn</a>
+        <a href="mailto:lennon.palmerio@gmail.com" class="hover:text-cyan-400 transition">E-mail</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 glass px-5 py-3 rounded-xl border border-cyan-400/40 text-sm text-white shadow-2xl translate-y-20 opacity-0 transition-all duration-300"></div>
+
+  <script>
+    // Inicializa ícones
+    lucide.createIcons();
+
+    // Gera QR Code do WhatsApp (61) 99290-8386
+    const whatsappUrl = "https://wa.me/5561992908386?text=Ol%C3%A1!%20Vim%20pelo%20site%20lcptitecnologia.com%20e%20gostaria%20de%20falar%20com%20um%20especialista.";
+    new QRCode(document.getElementById("qrcode"), {
+      text: whatsappUrl,
+      width: 156,
+      height: 156,
+      colorDark: "#050811",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 3200);
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText("lennon.palmerio@gmail.com");
+      showToast("E-mail lennon.palmerio@gmail.com copiado!");
+    }
+
+    // Menu Mobile
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+    });
+
+    // Scroll Progress & Navbar Glass
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scroll-progress").style.width = `${progress}%`;
+
+      const navbar = document.getElementById("navbar");
+      if (scrollTop > 30) {
+        navbar.classList.add("glass", "border-white/10");
+      } else {
+        navbar.classList.remove("glass", "border-white/10");
+      }
+    });
+
+    // IntersectionObserver para Reveal e Contadores
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          entry.target.querySelectorAll(".counter").forEach((counter) => {
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = "true";
+            const target = +counter.dataset.target;
+            let current = 0;
+            const step = Math.max(1, Math.ceil(target / 40));
+            const timer = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+              } else {
+                counter.textContent = current;
+              }
+            }, 30);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Simulador de Chat IA
+    const chatMessages = document.getElementById("chat-messages");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+
+    function appendMessage(text, isUser = false) {
+      const wrapper = document.createElement("div");
+      wrapper.className = isUser ? "flex justify-end" : "flex items-start gap-3";
+      wrapper.innerHTML = isUser
+        ? `<div class="bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-md shadow-md">${text}</div>`
+        : `<div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+           <div class="bg-slate-800/80 border border-white/5 rounded-2xl rounded-tl-none px-4 py-3 text-slate-200 max-w-md">${text}</div>`;
+      chatMessages.appendChild(wrapper);
+      lucide.createIcons();
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotReply(msg) {
+      const lower = msg.toLowerCase();
+      if (lower.includes("whatsapp") || lower.includes("atendimento")) {
+        return "Implementamos fluxos oficiais no WhatsApp com triagem por IA, agendamento automático e integração direta ao seu CRM. Quer falar no nosso WhatsApp agora? <a href='https://wa.me/5561992908386' target='_blank' rel='noopener noreferrer' class='text-cyan-400 underline font-semibold'>Clique aqui (61) 99290-8386</a>.";
+      }
+      if (lower.includes("web") || lower.includes("site") || lower.includes("sistema") || lower.includes("software")) {
+        return "Desenvolvemos aplicações SPA modernas, portais e softwares sob medida focados em velocidade, segurança e automação de rotinas.";
+      }
+      if (lower.includes("ia") || lower.includes("inteligência") || lower.includes("processo")) {
+        return "Integramos modelos de IA aos documentos e sistemas da sua empresa para responder equipes, gerar relatórios e automatizar tarefas repetitivas com precisão.";
+      }
+      return "Excelente! A <strong>LCP TI Tecnologia</strong> pode desenhar uma solução personalizada para esse cenário. Chame nossa equipe no WhatsApp <strong>(61) 99290-8386</strong> para uma análise técnica gratuita.";
+    }
+
+    function sendQuickPrompt(text) {
+      appendMessage(text, true);
+      setTimeout(() => appendMessage(getBotReply(text), false), 450);
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      appendMessage(val, true);
+      chatInput.value = "";
+      setTimeout(() => appendMessage(getBotReply(val), false), 450);
+    });
+
+    // Envio do Formulário via Cloudflare Worker (/api/contato)
+    const contactForm = document.getElementById("contact-form");
+    const feedback = document.getElementById("form-feedback");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch("/api/contato", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          feedback.textContent = "Solicitação enviada com sucesso! Entraremos em contato em breve.";
+          feedback.className = "text-sm font-medium text-emerald-400 block";
+          contactForm.reset();
+        } else {
+          throw new Error("Fallback");
+        }
+      } catch {
+        feedback.textContent = "Pronto! Clique em 'Enviar Direto no WhatsApp' para atendimento imediato.";
+        feedback.className = "text-sm font-medium text-cyan-400 block";
+      }
+    });
+
+    function sendFormToWhatsApp() {
+      const formData = new FormData(contactForm);
+      const nome = formData.get("nome") || "Visitante";
+      const empresa = formData.get("empresa") || "Não informada";
+      const solucao = formData.get("solucao") || "Soluções de TI";
+      const mensagem = formData.get("mensagem") || "Gostaria de mais informações.";
+
+      const texto = `Olá LCP TI Tecnologia!%0A*Nome:* ${encodeURIComponent(nome)}%0A*Empresa:* ${encodeURIComponent(empresa)}%0A*Interesse:* ${encodeURIComponent(solucao)}%0A*Mensagem:* ${encodeURIComponent(mensagem)}`;
+      window.open(`https://wa.me/5561992908386?text=${texto}`, "_blank");
+    }
+
+    // Animação Rede Neural Canvas
+    const canvas = document.getElementById("neural-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const particleCount = Math.min(65, Math.floor(window.innerWidth / 22));
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        r: Math.random() * 2 + 1
+      });
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(34, 211, 238, 0.65)";
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(99, 102, 241, ${0.22 * (1 - dist / 140)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+  </script>
+</body>
+</html>

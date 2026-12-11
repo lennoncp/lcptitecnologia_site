@@ -170,7 +170,6 @@
       <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
         <a href="#solucoes" class="hover:text-cyan-400 transition-colors">Soluções</a>
         <a href="#ia-demo" class="hover:text-cyan-400 transition-colors">IA & Automação</a>
-        <a href="#repositorios" class="hover:text-cyan-400 transition-colors">Repositórios Git</a>
         <a href="#contato" class="hover:text-cyan-400 transition-colors">Contato</a>
       </nav>
 
@@ -190,7 +189,6 @@
     <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-6 py-5 space-y-4">
       <a href="#solucoes" class="block text-slate-200 hover:text-cyan-400 font-medium">Soluções</a>
       <a href="#ia-demo" class="block text-slate-200 hover:text-cyan-400 font-medium">IA & Automação</a>
-      <a href="#repositorios" class="block text-slate-200 hover:text-cyan-400 font-medium">Repositórios Git</a>
       <a href="#contato" class="block text-slate-200 hover:text-cyan-400 font-medium">Contato</a>
     </div>
   </header>
@@ -229,17 +227,17 @@
           </div>
 
           <!-- Métricas -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/10 max-w-2xl">
+          <div id="hero-metrics" class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/10 max-w-2xl">
             <div>
-              <div class="font-display text-3xl font-bold text-white"><span class="counter" data-target="24">0</span>/7</div>
+              <div class="font-display text-3xl font-bold text-white"><span class="counter" data-target="24">24</span>/7</div>
               <p class="text-xs sm:text-sm text-slate-400 mt-1">Atendimento Automatizado</p>
             </div>
             <div>
-              <div class="font-display text-3xl font-bold text-cyan-400">+<span class="counter" data-target="85">0</span>%</div>
+              <div class="font-display text-3xl font-bold text-cyan-400">+<span class="counter" data-target="85">85</span>%</div>
               <p class="text-xs sm:text-sm text-slate-400 mt-1">Ganho em Produtividade</p>
             </div>
             <div class="col-span-2 sm:col-span-1">
-              <div class="font-display text-3xl font-bold text-emerald-400"><span class="counter" data-target="100">0</span>%</div>
+              <div class="font-display text-3xl font-bold text-emerald-400"><span class="counter" data-target="100">100</span>%</div>
               <p class="text-xs sm:text-sm text-slate-400 mt-1">Arquitetura Escalável</p>
             </div>
           </div>
@@ -383,37 +381,6 @@
                   <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </button>
               </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Repositórios Git -->
-    <section id="repositorios" class="py-24 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="glass rounded-3xl p-8 sm:p-12 border border-cyan-500/20 relative overflow-hidden reveal">
-          <div class="absolute -right-20 -top-20 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
-            <div class="max-w-2xl">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-cyan-300 mb-4">
-                <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
-                Código Aberto & Portfólio Técnico
-              </div>
-              <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Repositórios Git & Projetos Publicados</h2>
-              <p class="text-slate-300 leading-relaxed">
-                Explore nossas arquiteturas de referência, ferramentas utilitárias, componentes web e demonstrações hospedadas diretamente em nossa página oficial no GitHub Pages.
-              </p>
-            </div>
-
-            <div class="shrink-0">
-              <a href="https://lennoncp.github.io/portifolio_github_singlepage/" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-white text-slate-950 hover:bg-cyan-400 font-bold text-sm shadow-xl transition-all group">
-                <i data-lucide="github" class="w-5 h-5"></i>
-                Acessar Repositórios (Git Pages)
-                <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-              </a>
             </div>
           </div>
         </div>
@@ -565,7 +532,7 @@
         <a href="https://lcptitecnologia.com/" class="hover:text-cyan-400 transition">lcptitecnologia.com</a>
       </div>
       <div class="flex items-center gap-6">
-        <a href="https://lennoncp.github.io/portifolio_github_singlepage/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">Git Pages</a>
+        <a href="https://lennoncp.github.io/portifolio_github_singlepage/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">Portfólio & Git</a>
         <a href="https://www.linkedin.com/in/lennoncpalmerio" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">LinkedIn</a>
         <a href="mailto:lennon.palmerio@gmail.com" class="hover:text-cyan-400 transition">E-mail</a>
       </div>
@@ -576,23 +543,33 @@
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 glass px-5 py-3 rounded-xl border border-cyan-400/40 text-sm text-white shadow-2xl translate-y-20 opacity-0 transition-all duration-300"></div>
 
   <script>
-    // Inicializa ícones
-    lucide.createIcons();
+    // Inicializa ícones com segurança caso o CDN demore ou falhe
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
 
-    // Gera QR Code do WhatsApp (61) 99290-8386
+    // Gera QR Code do WhatsApp (61) 99290-8386 com proteção contra falha de CDN
+    const qrContainer = document.getElementById("qrcode");
     const whatsappUrl = "https://wa.me/5561992908386?text=Ol%C3%A1!%20Vim%20pelo%20site%20lcptitecnologia.com%20e%20gostaria%20de%20falar%20com%20um%20especialista.";
-    new QRCode(document.getElementById("qrcode"), {
-      text: whatsappUrl,
-      width: 156,
-      height: 156,
-      colorDark: "#050811",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H
-    });
+    if (qrContainer && typeof window.QRCode === "function") {
+      try {
+        new window.QRCode(qrContainer, {
+          text: whatsappUrl,
+          width: 156,
+          height: 156,
+          colorDark: "#050811",
+          colorLight: "#ffffff",
+          correctLevel: window.QRCode.CorrectLevel.H
+        });
+      } catch (err) {
+        console.warn("QRCode indisponível:", err);
+      }
+    }
 
     // Toast helper
     function showToast(msg) {
       const toast = document.getElementById("toast");
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.remove("translate-y-20", "opacity-0");
       setTimeout(() => {
@@ -601,59 +578,94 @@
     }
 
     function copyEmail() {
-      navigator.clipboard.writeText("lennon.palmerio@gmail.com");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("lennon.palmerio@gmail.com").catch(() => {});
+      }
       showToast("E-mail lennon.palmerio@gmail.com copiado!");
     }
 
     // Menu Mobile
     const mobileBtn = document.getElementById("mobile-menu-btn");
     const mobileMenu = document.getElementById("mobile-menu");
-    mobileBtn.addEventListener("click", () => {
-      const isHidden = mobileMenu.classList.toggle("hidden");
-      mobileBtn.setAttribute("aria-expanded", String(!isHidden));
-    });
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+        mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+      });
+    }
 
     // Scroll Progress & Navbar Glass
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById("scroll-progress").style.width = `${progress}%`;
+      const progressBar = document.getElementById("scroll-progress");
+      if (progressBar) {
+        progressBar.style.width = `${progress}%`;
+      }
 
       const navbar = document.getElementById("navbar");
-      if (scrollTop > 30) {
-        navbar.classList.add("glass", "border-white/10");
-      } else {
-        navbar.classList.remove("glass", "border-white/10");
+      if (navbar) {
+        if (scrollTop > 30) {
+          navbar.classList.add("glass", "border-white/10");
+        } else {
+          navbar.classList.remove("glass", "border-white/10");
+        }
       }
     });
 
-    // IntersectionObserver para Reveal e Contadores
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-          entry.target.querySelectorAll(".counter").forEach((counter) => {
-            if (counter.dataset.animated) return;
-            counter.dataset.animated = "true";
-            const target = +counter.dataset.target;
-            let current = 0;
-            const step = Math.max(1, Math.ceil(target / 40));
-            const timer = setInterval(() => {
-              current += step;
-              if (current >= target) {
-                counter.textContent = target;
-                clearInterval(timer);
-              } else {
-                counter.textContent = current;
-              }
-            }, 30);
-          });
+    // Animação dos contadores numéricos
+    function animateCounter(counter) {
+      if (!counter || counter.dataset.animated === "true") return;
+      counter.dataset.animated = "true";
+      const target = Number(counter.dataset.target || counter.textContent || 0);
+      if (!target) return;
+      let current = 0;
+      counter.textContent = "0";
+      const step = Math.max(1, Math.ceil(target / 40));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          counter.textContent = String(target);
+          clearInterval(timer);
+        } else {
+          counter.textContent = String(current);
+        }
+      }, 30);
+    }
+
+    // Dispara contadores visíveis imediatamente no carregamento
+    function checkVisibleCounters() {
+      document.querySelectorAll(".counter").forEach((counter) => {
+        const rect = counter.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom >= 0) {
+          animateCounter(counter);
         }
       });
-    }, { threshold: 0.15 });
+    }
 
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    // IntersectionObserver para Reveal e Contadores
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            entry.target.querySelectorAll(".counter").forEach(animateCounter);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("active"));
+      document.querySelectorAll(".counter").forEach(animateCounter);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      checkVisibleCounters();
+      setTimeout(checkVisibleCounters, 150);
+    });
+    window.addEventListener("load", checkVisibleCounters);
 
     // Simulador de Chat IA
     const chatMessages = document.getElementById("chat-messages");
@@ -661,6 +673,7 @@
     const chatInput = document.getElementById("chat-input");
 
     function appendMessage(text, isUser = false) {
+      if (!chatMessages) return;
       const wrapper = document.createElement("div");
       wrapper.className = isUser ? "flex justify-end" : "flex items-start gap-3";
       wrapper.innerHTML = isUser
@@ -668,7 +681,9 @@
         : `<div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
            <div class="bg-slate-800/80 border border-white/5 rounded-2xl rounded-tl-none px-4 py-3 text-slate-200 max-w-md">${text}</div>`;
       chatMessages.appendChild(wrapper);
-      lucide.createIcons();
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
@@ -691,44 +706,49 @@
       setTimeout(() => appendMessage(getBotReply(text), false), 450);
     }
 
-    chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = chatInput.value.trim();
-      if (!val) return;
-      appendMessage(val, true);
-      chatInput.value = "";
-      setTimeout(() => appendMessage(getBotReply(val), false), 450);
-    });
+    if (chatForm && chatInput) {
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = chatInput.value.trim();
+        if (!val) return;
+        appendMessage(val, true);
+        chatInput.value = "";
+        setTimeout(() => appendMessage(getBotReply(val), false), 450);
+      });
+    }
 
     // Envio do Formulário via Cloudflare Worker (/api/contato)
     const contactForm = document.getElementById("contact-form");
     const feedback = document.getElementById("form-feedback");
 
-    contactForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const formData = new FormData(contactForm);
-      const payload = Object.fromEntries(formData.entries());
+    if (contactForm && feedback) {
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const formData = new FormData(contactForm);
+        const payload = Object.fromEntries(formData.entries());
 
-      try {
-        const res = await fetch("/api/contato", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-          feedback.textContent = "Solicitação enviada com sucesso! Entraremos em contato em breve.";
-          feedback.className = "text-sm font-medium text-emerald-400 block";
-          contactForm.reset();
-        } else {
-          throw new Error("Fallback");
+        try {
+          const res = await fetch("/api/contato", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            feedback.textContent = "Solicitação enviada com sucesso! Entraremos em contato em breve.";
+            feedback.className = "text-sm font-medium text-emerald-400 block";
+            contactForm.reset();
+          } else {
+            throw new Error("Fallback");
+          }
+        } catch {
+          feedback.textContent = "Pronto! Clique em 'Enviar Direto no WhatsApp' para atendimento imediato.";
+          feedback.className = "text-sm font-medium text-cyan-400 block";
         }
-      } catch {
-        feedback.textContent = "Pronto! Clique em 'Enviar Direto no WhatsApp' para atendimento imediato.";
-        feedback.className = "text-sm font-medium text-cyan-400 block";
-      }
-    });
+      });
+    }
 
     function sendFormToWhatsApp() {
+      if (!contactForm) return;
       const formData = new FormData(contactForm);
       const nome = formData.get("nome") || "Visitante";
       const empresa = formData.get("empresa") || "Não informada";
@@ -741,57 +761,61 @@
 
     // Animação Rede Neural Canvas
     const canvas = document.getElementById("neural-canvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas ? canvas.getContext("2d") : null;
     let particles = [];
 
     function resizeCanvas() {
+      if (!canvas) return;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
 
-    const particleCount = Math.min(65, Math.floor(window.innerWidth / 22));
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6,
-        r: Math.random() * 2 + 1
-      });
-    }
+    if (canvas && ctx) {
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
 
-    function animateCanvas() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+      const particleCount = Math.min(65, Math.floor(window.innerWidth / 22));
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: (Math.random() - 0.5) * 0.6,
+          r: Math.random() * 2 + 1
+        });
+      }
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(34, 211, 238, 0.65)";
-        ctx.fill();
+      function animateCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 140) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${0.22 * (1 - dist / 140)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(34, 211, 238, 0.65)";
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 140) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${0.22 * (1 - dist / 140)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
           }
         }
+        requestAnimationFrame(animateCanvas);
       }
-      requestAnimationFrame(animateCanvas);
+      animateCanvas();
     }
-    animateCanvas();
   </script>
 </body>
 </html>
