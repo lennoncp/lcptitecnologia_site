@@ -58,7 +58,13 @@
       "Desenvolvimento Web",
       "Engenharia de Software",
       "Atendimento Automatizado",
-      "Inteligência Artificial Corporativa"
+      "Inteligência Artificial Corporativa",
+      "Automação de Processos",
+      "Cloud e DevOps",
+      "Segurança da Informação",
+      "Business Intelligence",
+      "Aplicativos e PWA",
+      "Consultoria e Suporte de TI"
     ]
   }
   </script>
@@ -147,6 +153,36 @@
       margin: 0 auto;
       border-radius: 12px;
     }
+
+    /* Refinamentos responsivos e de acessibilidade */
+    html { scroll-padding-top: 6rem; }
+    body { min-width: 320px; }
+    a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button, a { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid #22D3EE; outline-offset: 4px; }
+    .service-card { min-height: 100%; }
+    .service-card .service-icon { transition: transform .25s ease, background .25s ease; }
+    .service-card:hover .service-icon { transform: translateY(-3px) rotate(-3deg); }
+    .soft-grid { background-image: radial-gradient(rgba(148,163,184,.16) 1px, transparent 1px); background-size: 22px 22px; }
+    .eyebrow { letter-spacing: .16em; }
+    .tag { border: 1px solid rgba(148,163,184,.16); }
+    .faq-item[open] summary { color: #67e8f9; }
+    .faq-item summary { cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content: "+"; float: right; color: #67e8f9; font-size: 1.25rem; }
+    .faq-item[open] summary::after { content: "−"; }
+    @media (max-width: 640px) {
+      .hero-title { font-size: clamp(2.35rem, 11vw, 3.6rem); }
+      #chat-messages { height: 18rem; padding: 1rem; }
+      #chat-form { gap: .5rem; }
+      #chat-form button { padding-inline: .9rem; }
+      #contact-form .action-row > * { width: 100%; justify-content: center; }
+      #qrcode canvas, #qrcode img { max-width: 100%; height: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-500 selection:text-slate-950">
@@ -169,6 +205,8 @@
 
       <nav aria-label="Navegação Principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
         <a href="#solucoes" class="hover:text-cyan-400 transition-colors">Soluções</a>
+        <a href="#diferenciais" class="hover:text-cyan-400 transition-colors">Diferenciais</a>
+        <a href="#processo" class="hover:text-cyan-400 transition-colors">Como trabalhamos</a>
         <a href="#ia-demo" class="hover:text-cyan-400 transition-colors">IA & Automação</a>
         <a href="#contato" class="hover:text-cyan-400 transition-colors">Contato</a>
       </nav>
@@ -188,6 +226,8 @@
     <!-- Menu Mobile -->
     <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-6 py-5 space-y-4">
       <a href="#solucoes" class="block text-slate-200 hover:text-cyan-400 font-medium">Soluções</a>
+      <a href="#diferenciais" class="block text-slate-200 hover:text-cyan-400 font-medium">Diferenciais</a>
+      <a href="#processo" class="block text-slate-200 hover:text-cyan-400 font-medium">Como trabalhamos</a>
       <a href="#ia-demo" class="block text-slate-200 hover:text-cyan-400 font-medium">IA & Automação</a>
       <a href="#contato" class="block text-slate-200 hover:text-cyan-400 font-medium">Contato</a>
     </div>
@@ -207,7 +247,7 @@
             <span>lcptitecnologia.com • Engenharia de Software & IA Corporativa</span>
           </div>
 
-          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
+          <h1 class="hero-title font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-6">
             Transformamos sua operação com <span class="gradient-text">Software, Web & IA Integrada</span>
           </h1>
 
@@ -234,11 +274,11 @@
             </div>
             <div>
               <div class="font-display text-3xl font-bold text-cyan-400">+<span class="counter" data-target="85">85</span>%</div>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Ganho em Produtividade</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Potencial a validar por projeto</p>
             </div>
             <div class="col-span-2 sm:col-span-1">
               <div class="font-display text-3xl font-bold text-emerald-400"><span class="counter" data-target="100">100</span>%</div>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">Arquitetura Escalável</p>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Projetos pensados para evoluir</p>
             </div>
           </div>
         </div>
@@ -254,8 +294,8 @@
           <p class="text-slate-400">Do código front-end à automação inteligente de processos internos e atendimento ao cliente.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6">
-          <article class="glass glass-hover rounded-2xl p-8 reveal">
+        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
             <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
               <i data-lucide="globe" class="w-6 h-6"></i>
             </div>
@@ -270,7 +310,7 @@
             </div>
           </article>
 
-          <article class="glass glass-hover rounded-2xl p-8 reveal">
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
             <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6">
               <i data-lucide="code-2" class="w-6 h-6"></i>
             </div>
@@ -285,7 +325,7 @@
             </div>
           </article>
 
-          <article class="glass glass-hover rounded-2xl p-8 reveal">
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
             <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
               <i data-lucide="bot-message-square" class="w-6 h-6"></i>
             </div>
@@ -300,7 +340,7 @@
             </div>
           </article>
 
-          <article class="glass glass-hover rounded-2xl p-8 reveal">
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
             <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-6">
               <i data-lucide="sparkles" class="w-6 h-6"></i>
             </div>
@@ -314,6 +354,179 @@
               <span class="px-3 py-1 rounded-full bg-purple-500/10">Análise Preditiva</span>
             </div>
           </article>
+
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
+            <div class="service-icon w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 mb-6">
+              <i data-lucide="workflow" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-3">Automação de Processos</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">Automatização de tarefas repetitivas, aprovações, notificações, geração de documentos e integrações entre plataformas para reduzir retrabalho.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-amber-200">
+              <span class="tag px-3 py-1 rounded-full bg-amber-500/10">RPA</span>
+              <span class="tag px-3 py-1 rounded-full bg-amber-500/10">Webhooks</span>
+              <span class="tag px-3 py-1 rounded-full bg-amber-500/10">Low-code</span>
+            </div>
+          </article>
+
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
+            <div class="service-icon w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-300 mb-6">
+              <i data-lucide="cloud" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-3">Cloud, DevOps & Infraestrutura</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">Publicação e manutenção de aplicações, configuração de ambientes, pipelines de deploy, monitoramento, backups e otimização de custos em nuvem.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-sky-200">
+              <span class="tag px-3 py-1 rounded-full bg-sky-500/10">CI/CD</span>
+              <span class="tag px-3 py-1 rounded-full bg-sky-500/10">Docker</span>
+              <span class="tag px-3 py-1 rounded-full bg-sky-500/10">Cloud</span>
+            </div>
+          </article>
+
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
+            <div class="service-icon w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-300 mb-6">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-3">Segurança & LGPD</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">Boas práticas de proteção de dados, controle de acesso, gestão de permissões, revisão de riscos e adequação técnica de aplicações.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-rose-200">
+              <span class="tag px-3 py-1 rounded-full bg-rose-500/10">Hardening</span>
+              <span class="tag px-3 py-1 rounded-full bg-rose-500/10">Privacidade</span>
+              <span class="tag px-3 py-1 rounded-full bg-rose-500/10">Auditoria</span>
+            </div>
+          </article>
+
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
+            <div class="service-icon w-12 h-12 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-300 mb-6">
+              <i data-lucide="chart-no-axes-combined" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-3">Dados & Business Intelligence</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">Painéis gerenciais, indicadores, consolidação de dados e relatórios para transformar informações dispersas em decisões mais claras.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-fuchsia-200">
+              <span class="tag px-3 py-1 rounded-full bg-fuchsia-500/10">Dashboards</span>
+              <span class="tag px-3 py-1 rounded-full bg-fuchsia-500/10">ETL</span>
+              <span class="tag px-3 py-1 rounded-full bg-fuchsia-500/10">Analytics</span>
+            </div>
+          </article>
+
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
+            <div class="service-icon w-12 h-12 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300 mb-6">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-3">Aplicativos & PWA</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">Experiências mobile-first, aplicações instaláveis, portais responsivos e soluções multiplataforma conectadas aos sistemas da empresa.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-teal-200">
+              <span class="tag px-3 py-1 rounded-full bg-teal-500/10">PWA</span>
+              <span class="tag px-3 py-1 rounded-full bg-teal-500/10">Mobile-first</span>
+              <span class="tag px-3 py-1 rounded-full bg-teal-500/10">Offline-ready</span>
+            </div>
+          </article>
+
+          <article class="service-card glass glass-hover rounded-2xl p-7 reveal">
+            <div class="service-icon w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-300 mb-6">
+              <i data-lucide="life-buoy" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold mb-3">Consultoria & Suporte de TI</h3>
+            <p class="text-slate-400 leading-relaxed mb-6">Diagnóstico técnico, planejamento de melhorias, documentação, suporte a ambientes e orientação para escolhas tecnológicas.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-medium text-orange-200">
+              <span class="tag px-3 py-1 rounded-full bg-orange-500/10">Diagnóstico</span>
+              <span class="tag px-3 py-1 rounded-full bg-orange-500/10">Documentação</span>
+              <span class="tag px-3 py-1 rounded-full bg-orange-500/10">Sustentação</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="py-24 relative overflow-hidden">
+      <div class="absolute inset-0 soft-grid opacity-30 pointer-events-none"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+          <span class="text-cyan-400 font-semibold text-sm uppercase eyebrow">Tecnologia com propósito</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 mb-4">Mais do que desenvolver: entregar evolução contínua</h2>
+          <p class="text-slate-400 leading-relaxed">Cada projeto é pensado para ser útil no dia a dia, fácil de evoluir e preparado para acompanhar o crescimento do negócio.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="glass rounded-2xl p-6 reveal">
+            <i data-lucide="gauge" class="w-7 h-7 text-cyan-400 mb-4"></i>
+            <h3 class="font-semibold text-lg mb-2">Performance</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Carregamento otimizado, interfaces leves e atenção aos Core Web Vitals.</p>
+          </article>
+          <article class="glass rounded-2xl p-6 reveal">
+            <i data-lucide="lock-keyhole" class="w-7 h-7 text-emerald-400 mb-4"></i>
+            <h3 class="font-semibold text-lg mb-2">Segurança desde o início</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Acesso controlado, proteção de dados e decisões técnicas conscientes.</p>
+          </article>
+          <article class="glass rounded-2xl p-6 reveal">
+            <i data-lucide="accessibility" class="w-7 h-7 text-indigo-400 mb-4"></i>
+            <h3 class="font-semibold text-lg mb-2">Acessibilidade</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Navegação por teclado, contraste, semântica e respeito a movimento reduzido.</p>
+          </article>
+          <article class="glass rounded-2xl p-6 reveal">
+            <i data-lucide="puzzle" class="w-7 h-7 text-purple-400 mb-4"></i>
+            <h3 class="font-semibold text-lg mb-2">Integração</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Sistemas e ferramentas conectados para reduzir ilhas de informação.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Processo -->
+    <section id="processo" class="py-24 bg-slate-950/60 border-y border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <span class="text-cyan-400 font-semibold text-sm uppercase eyebrow">Do desafio à entrega</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mt-3 mb-4">Um processo simples e transparente</h2>
+          <p class="text-slate-400">Etapas objetivas para entender o cenário, definir prioridades e construir a solução certa.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="glass rounded-2xl p-6 reveal">
+            <span class="text-cyan-400 font-display text-3xl font-bold">01</span>
+            <h3 class="font-semibold text-lg mt-4 mb-2">Diagnóstico</h3>
+            <p class="text-sm text-slate-400">Entendimento dos objetivos, usuários, processos e desafios atuais.</p>
+          </article>
+          <article class="glass rounded-2xl p-6 reveal">
+            <span class="text-cyan-400 font-display text-3xl font-bold">02</span>
+            <h3 class="font-semibold text-lg mt-4 mb-2">Planejamento</h3>
+            <p class="text-sm text-slate-400">Escopo, prioridades, tecnologias e etapas de implementação alinhadas.</p>
+          </article>
+          <article class="glass rounded-2xl p-6 reveal">
+            <span class="text-cyan-400 font-display text-3xl font-bold">03</span>
+            <h3 class="font-semibold text-lg mt-4 mb-2">Desenvolvimento</h3>
+            <p class="text-sm text-slate-400">Construção incremental, validações e demonstrações durante o projeto.</p>
+          </article>
+          <article class="glass rounded-2xl p-6 reveal">
+            <span class="text-cyan-400 font-display text-3xl font-bold">04</span>
+            <h3 class="font-semibold text-lg mt-4 mb-2">Evolução</h3>
+            <p class="text-sm text-slate-400">Publicação, acompanhamento e melhorias conforme o uso real.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="text-cyan-400 font-semibold text-sm uppercase eyebrow">Dúvidas frequentes</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-3">Vamos esclarecer o seu projeto?</h2>
+        </div>
+        <div class="space-y-3 reveal">
+          <details class="faq-item glass rounded-xl p-5">
+            <summary class="font-semibold pr-5">Vocês desenvolvem soluções para pequenas e médias empresas?</summary>
+            <p class="text-sm text-slate-400 leading-relaxed mt-3">Sim. O escopo pode começar com uma melhoria pontual e evoluir conforme a necessidade e o orçamento.</p>
+          </details>
+          <details class="faq-item glass rounded-xl p-5">
+            <summary class="font-semibold pr-5">É possível integrar um sistema que já utilizo?</summary>
+            <p class="text-sm text-slate-400 leading-relaxed mt-3">Em muitos casos, sim. Avaliamos APIs, formatos de exportação e possibilidades de integração disponíveis na ferramenta atual.</p>
+          </details>
+          <details class="faq-item glass rounded-xl p-5">
+            <summary class="font-semibold pr-5">A demonstração de IA deste site é um atendimento real?</summary>
+            <p class="text-sm text-slate-400 leading-relaxed mt-3">Não. É uma demonstração ilustrativa baseada em respostas pré-programadas. Um agente conectado a modelos de IA e sistemas reais exige integração e configuração próprias.</p>
+          </details>
+          <details class="faq-item glass rounded-xl p-5">
+            <summary class="font-semibold pr-5">Como solicitar orçamento?</summary>
+            <p class="text-sm text-slate-400 leading-relaxed mt-3">Envie uma descrição do desafio pelo formulário ou WhatsApp. Com essas informações, podemos iniciar um diagnóstico e alinhar os próximos passos.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -374,7 +587,7 @@
 
               <form id="chat-form" class="p-4 bg-slate-900/80 border-t border-white/10 flex gap-3">
                 <label for="chat-input" class="sr-only">Mensagem para o assistente virtual</label>
-                <input id="chat-input" type="text" placeholder="Digite sua dúvida sobre software, web ou IA..."
+                <input id="chat-input" type="text" name="mensagem-chat" autocomplete="off" maxlength="500" placeholder="Digite sua dúvida sobre software, web ou IA..."
                        class="flex-1 bg-slate-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition flex items-center gap-2">
                   Enviar
@@ -481,7 +694,7 @@
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label for="telefone" class="block text-xs font-medium text-slate-300 mb-2">WhatsApp / Telefone *</label>
-                  <input id="telefone" type="tel" name="telefone" required placeholder="(61) 99999-9999"
+                  <input id="telefone" type="tel" name="telefone" autocomplete="tel" inputmode="tel" required placeholder="(61) 99999-9999"
                          class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" />
                 </div>
                 <div>
@@ -491,6 +704,13 @@
                     <option value="Software Sob Medida">Soluções de Software Sob Medida</option>
                     <option value="Atendimento Automatizado">Atendimento Automatizado (WhatsApp/Bots)</option>
                     <option value="IA Integrada">Uso Integrado de IA na Empresa</option>
+                    <option value="Automação de Processos">Automação de Processos e RPA</option>
+                    <option value="Cloud e DevOps">Cloud, DevOps e Infraestrutura</option>
+                    <option value="Segurança e LGPD">Segurança da Informação e LGPD</option>
+                    <option value="Dados e BI">Dados, Dashboards e Business Intelligence</option>
+                    <option value="Aplicativos e PWA">Aplicativos e Progressive Web Apps</option>
+                    <option value="Consultoria e Suporte">Consultoria e Suporte de TI</option>
+                    <option value="Outro">Outro / Ainda não sei</option>
                   </select>
                 </div>
               </div>
@@ -501,7 +721,9 @@
                           class="w-full bg-slate-950/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500"></textarea>
               </div>
 
-              <div class="flex flex-wrap items-center gap-4 pt-2">
+              <p class="text-xs text-slate-500">Ao enviar, você autoriza o contato da LCP TI para tratar desta solicitação. Informe apenas dados necessários ao atendimento.</p>
+
+              <div class="action-row flex flex-wrap items-center gap-4 pt-2">
                 <button type="submit" id="submit-btn"
                         class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition flex items-center gap-2">
                   <span>Enviar Solicitação</span>
@@ -532,12 +754,17 @@
         <a href="https://lcptitecnologia.com/" class="hover:text-cyan-400 transition">lcptitecnologia.com</a>
       </div>
       <div class="flex items-center gap-6">
+        <a href="#faq" class="hover:text-cyan-400 transition">Dúvidas frequentes</a>
         <a href="https://lennoncp.github.io/portifolio_github_singlepage/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">Portfólio & Git</a>
         <a href="https://www.linkedin.com/in/lennoncpalmerio" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">LinkedIn</a>
         <a href="mailto:lennon.palmerio@gmail.com" class="hover:text-cyan-400 transition">E-mail</a>
       </div>
     </div>
   </footer>
+
+  <a href="#inicio" id="back-to-top" aria-label="Voltar ao início" class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full glass border border-white/10 text-cyan-300 flex items-center justify-center shadow-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </a>
 
   <!-- Toast de Notificação -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 glass px-5 py-3 rounded-xl border border-cyan-400/40 text-sm text-white shadow-2xl translate-y-20 opacity-0 transition-all duration-300"></div>
@@ -577,11 +804,14 @@
       }, 3200);
     }
 
-    function copyEmail() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText("lennon.palmerio@gmail.com").catch(() => {});
+    async function copyEmail() {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard indisponível");
+        await navigator.clipboard.writeText("lennon.palmerio@gmail.com");
+        showToast("E-mail copiado com sucesso!");
+      } catch {
+        showToast("Copie o e-mail: lennon.palmerio@gmail.com");
       }
-      showToast("E-mail lennon.palmerio@gmail.com copiado!");
     }
 
     // Menu Mobile
@@ -591,6 +821,21 @@
       mobileBtn.addEventListener("click", () => {
         const isHidden = mobileMenu.classList.toggle("hidden");
         mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+        mobileBtn.setAttribute("aria-label", isHidden ? "Abrir Menu de Navegação" : "Fechar Menu de Navegação");
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
+          mobileBtn.setAttribute("aria-label", "Abrir Menu de Navegação");
+        });
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.setAttribute("aria-expanded", "false");
+          mobileBtn.focus();
+        }
       });
     }
 
@@ -602,6 +847,16 @@
       const progressBar = document.getElementById("scroll-progress");
       if (progressBar) {
         progressBar.style.width = `${progress}%`;
+      }
+
+      const backToTop = document.getElementById("back-to-top");
+      if (backToTop) {
+        const visible = scrollTop > 500;
+        backToTop.classList.toggle("opacity-0", !visible);
+        backToTop.classList.toggle("pointer-events-none", !visible);
+        backToTop.classList.toggle("translate-y-3", !visible);
+        backToTop.classList.toggle("opacity-100", visible);
+        backToTop.classList.toggle("translate-y-0", visible);
       }
 
       const navbar = document.getElementById("navbar");
@@ -676,10 +931,20 @@
       if (!chatMessages) return;
       const wrapper = document.createElement("div");
       wrapper.className = isUser ? "flex justify-end" : "flex items-start gap-3";
-      wrapper.innerHTML = isUser
-        ? `<div class="bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-md shadow-md">${text}</div>`
-        : `<div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
-           <div class="bg-slate-800/80 border border-white/5 rounded-2xl rounded-tl-none px-4 py-3 text-slate-200 max-w-md">${text}</div>`;
+      if (isUser) {
+        const bubble = document.createElement("div");
+        bubble.className = "bg-gradient-to-r from-cyan-500 to-indigo-600 text-white rounded-2xl rounded-tr-none px-4 py-3 max-w-md shadow-md break-words";
+        bubble.textContent = text;
+        wrapper.appendChild(bubble);
+      } else {
+        const icon = document.createElement("div");
+        icon.className = "w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5";
+        icon.innerHTML = '<i data-lucide="sparkles" class="w-4 h-4"></i>';
+        const bubble = document.createElement("div");
+        bubble.className = "bg-slate-800/80 border border-white/5 rounded-2xl rounded-tl-none px-4 py-3 text-slate-200 max-w-md break-words";
+        bubble.innerHTML = text;
+        wrapper.append(icon, bubble);
+      }
       chatMessages.appendChild(wrapper);
       if (window.lucide && typeof window.lucide.createIcons === "function") {
         window.lucide.createIcons();
@@ -741,8 +1006,14 @@
             throw new Error("Fallback");
           }
         } catch {
-          feedback.textContent = "Pronto! Clique em 'Enviar Direto no WhatsApp' para atendimento imediato.";
+          feedback.textContent = "Não foi possível enviar pelo formulário agora. Você pode tentar novamente ou usar o WhatsApp.";
           feedback.className = "text-sm font-medium text-cyan-400 block";
+        } finally {
+          const submitButton = document.getElementById("submit-btn");
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.classList.remove("opacity-60", "cursor-wait");
+          }
         }
       });
     }
@@ -770,7 +1041,7 @@
       canvas.height = window.innerHeight;
     }
 
-    if (canvas && ctx) {
+    if (canvas && ctx && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.addEventListener("resize", resizeCanvas);
       resizeCanvas();
 
@@ -785,7 +1056,12 @@
         });
       }
 
+      let animationFrame = null;
       function animateCanvas() {
+        if (document.hidden) {
+          animationFrame = null;
+          return;
+        }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -812,9 +1088,12 @@
             }
           }
         }
-        requestAnimationFrame(animateCanvas);
+        animationFrame = requestAnimationFrame(animateCanvas);
       }
       animateCanvas();
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && animationFrame === null) animateCanvas();
+      });
     }
   </script>
 </body>
